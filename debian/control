@@ -43,12 +43,6 @@ Depends:
 Description: Protobuf for Python
  Protobuf is a protobuf library for Python.
 
-Package: python3-ptable
-Architecture: amd64 arm64
-Depends: 
-Description: Ptable for Python
- Ptable is a ptable library for Python.
-
 Package: python3-prompt-toolkit
 Architecture: amd64 arm64
 Depends: python3-wcwidth
