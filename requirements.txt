@@ -4,4 +4,3 @@ aiohttp-rpc==1.3.2
 aiosignal==1.4.0
 google-auth==2.35.0
 protobuf==5.29.2
-git+https://github.com/truenas/python-prompt-toolkit.git@84d42cd#egg=prompt-toolkit==3.0.37
