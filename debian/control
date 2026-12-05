@@ -42,9 +42,3 @@ Architecture: amd64 arm64
 Depends: 
 Description: Protobuf for Python
  Protobuf is a protobuf library for Python.
-
-Package: python3-prompt-toolkit
-Architecture: amd64 arm64
-Depends: python3-wcwidth
-Description: Prompt-Toolkit for Python
- Prompt-Toolkit is a prompt-toolkit library for Python.
