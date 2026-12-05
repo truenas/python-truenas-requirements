@@ -54,9 +54,3 @@ Architecture: amd64 arm64
 Depends: python3-wcwidth
 Description: Prompt-Toolkit for Python
  Prompt-Toolkit is a prompt-toolkit library for Python.
-
-Package: python3-remote-pdb
-Architecture: amd64 arm64
-Depends: 
-Description: Remote-Pdb for Python
- Remote-Pdb is a remote-pdb library for Python.
