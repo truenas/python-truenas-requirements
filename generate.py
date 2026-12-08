@@ -18,18 +18,7 @@ SKIP_NO_BINARY = {
     "aiohttp-rpc",  # PIP starts downloading `poetry` and other unrelated packages (and fails) if `--no-binary` is used
     "cryptography",  # Requires Rust to build from source
     "acme",  # Depends on cryptography
-    "certbot",  # Depends on cryptography
-    "certbot-dns-cloudflare",  # Depends on cryptography
-    "certbot-dns-digitalocean",  # Depends on cryptography
-    "certbot-dns-ovh",  # Depends on cryptography
     "cffi",  # Use Debian's python3-cffi package
-    "dns-lexicon",  # Depends on cryptography
-}
-ABI_PROVIDES = {
-    # Debian's certbot and its dns plugins depend on the versioned virtual package
-    # python3-acme-abi-<major>. When we ship our own acme it replaces Debian's, so it
-    # has to keep providing that virtual package or certbot becomes uninstallable.
-    "acme": "python3-acme-abi-{major}",
 }
 PIP_TO_DEBIAN_MAPPING = {
     "attrs": "python3-attr",
@@ -38,7 +27,6 @@ PIP_TO_DEBIAN_MAPPING = {
     "pynacl": "python3-nacl",
     "pyrfc3339": "python3-rfc3339",  # Map PyPI's pyrfc3339 to Debian's python3-rfc3339
     "python-dateutil": "python3-dateutil",
-    "python-digitalocean": "python3-digitalocean",
     "pytz": "python3-tz",
     "pyyaml": "python3-yaml",
     "typing_extensions": "python3-typing-extensions",
@@ -159,14 +147,6 @@ def generate_control():
             Description: {requirement.package.title()} for Python
              {requirement.package.title()} is a {requirement.package} library for Python.
         """)
-
-        if requirement.package in ABI_PROVIDES:
-            major, minor = requirement.version.split(".")[:2]
-            provides = ABI_PROVIDES[requirement.package].format(major=major)
-            stanza = stanza.replace(
-                "Depends: " + ", ".join(depends) + "\n",
-                "Depends: " + ", ".join(depends) + f"\nProvides: {provides} (= {major}.{minor})\n",
-            )
 
         control += "\n" + stanza
 
