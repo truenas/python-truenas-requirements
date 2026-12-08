@@ -21,7 +21,6 @@ SKIP_NO_BINARY = {
     "certbot",  # Depends on cryptography
     "certbot-dns-cloudflare",  # Depends on cryptography
     "certbot-dns-digitalocean",  # Depends on cryptography
-    "certbot-dns-google",  # Depends on cryptography
     "certbot-dns-ovh",  # Depends on cryptography
     "cffi",  # Use Debian's python3-cffi package
     "dns-lexicon",  # Depends on cryptography
@@ -35,7 +34,6 @@ ABI_PROVIDES = {
 PIP_TO_DEBIAN_MAPPING = {
     "attrs": "python3-attr",
     "beautifulsoup4": "python3-bs4",
-    "google-api-python-client": "python3-googleapi",
     "pyopenssl": "python3-openssl",
     "pynacl": "python3-nacl",
     "pyrfc3339": "python3-rfc3339",  # Map PyPI's pyrfc3339 to Debian's python3-rfc3339
