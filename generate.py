@@ -15,7 +15,6 @@ logger = logging.getLogger(__name__)
 EXTRA_COMMANDS = [
 ]
 SKIP_NO_BINARY = {
-    "aiohttp-rpc",  # PIP starts downloading `poetry` and other unrelated packages (and fails) if `--no-binary` is used
     "cryptography",  # Requires Rust to build from source
     "acme",  # Depends on cryptography
     "cffi",  # Use Debian's python3-cffi package
